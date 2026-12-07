@@ -150,12 +150,12 @@ def main():
             "gene": sym,
             "all_pik3ca_dep_n": len(va),
             "all_pik3ca_dep_pct": round(100.0 * sum(v < -0.5 for v in va) / len(va), 1) if va else 0.0,
-            "all_pik3ca_dep_median": round(statistics.median(va), 3) if va else 0.0,
+            "all_pik3ca_dep_median": round(statistics.median(va), 4) if va else 0.0,
             "breast_pik3ca_dep_n": len(vb),
             "breast_pik3ca_dep_pct": round(100.0 * sum(v < -0.5 for v in vb) / len(vb), 1) if vb else 0.0,
-            "breast_pik3ca_dep_median": round(statistics.median(vb), 3) if vb else 0.0,
-            "pearson_r_with_PIK3CA_pancancer": round(r_all, 3),
-            "pearson_r_with_PIK3CA_breast": round(r_br, 3),
+            "breast_pik3ca_dep_median": round(statistics.median(vb), 4) if vb else 0.0,
+            "pearson_r_with_PIK3CA_pancancer": round(r_all, 4),
+            "pearson_r_with_PIK3CA_breast": round(r_br, 4),
         }
         rows.append(row)
         print(

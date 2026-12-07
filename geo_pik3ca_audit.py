@@ -21,7 +21,7 @@ URLS = {
     "GSE207514_counts": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207514/suppl/GSE207514_RNAseq_T47D_CTRL_NF1KO_annotated_count_table.txt.gz",
 }
 
-# Pre-specified 32-gene audit panel covering RTK/FOXO/PI3K feedback, ER axis, cell cycle, lipogenesis/OXPHOS, survival & CellGemma claims
+# Pre-specified 38-gene audit panel covering RTK/FOXO/PI3K feedback, ER axis, cell cycle, lipogenesis/OXPHOS, survival & CellGemma claims
 MARKERS = [
     # PI3K/AKT/mTOR core (CellGemma hallucination checks)
     ("PIK3CA", "PI3K_core"),
@@ -127,7 +127,7 @@ def run_contrast(cpm_df: pd.DataFrame, cohort: str, contrast: str, trt_cols: lis
             "axis": axis,
             "ctrl_cpm": round(m_c, 2),
             "trt_cpm": round(m_t, 2),
-            "log2fc": round(l2fc, 3),
+            "log2fc": round(l2fc, 6),
             "p_value": p,
         })
     qvals = bh_fdr(pvals)

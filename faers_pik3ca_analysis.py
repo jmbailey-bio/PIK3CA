@@ -131,9 +131,18 @@ def fetch_json(url: str, retries: int = 5):
                     body = e.read().decode("utf-8", errors="replace")
                 except Exception:
                     pass
-                if "NOT_FOUND" in body or "No matches found" in body:
+                err_code = ""
+                err_msg = ""
+                try:
+                    eb = json.loads(body)
+                    err_obj = eb.get("error", {}) if isinstance(eb, dict) else {}
+                    err_code = str(err_obj.get("code") or "")
+                    err_msg = str(err_obj.get("message") or "")
+                except Exception:
+                    pass
+                if err_code == "NOT_FOUND" and "No matches found" in err_msg:
                     return {"meta": {"results": {"total": 0}}, "results": []}
-                last_err = RuntimeError(f"Unexpected HTTP 404 without NOT_FOUND marker for {url}: {body[:200]}")
+                last_err = RuntimeError(f"Unexpected HTTP 404 (code={err_code!r}) for {url}: {body[:200]}")
             else:
                 last_err = e
             time.sleep(0.8 * (attempt + 1))
@@ -147,7 +156,10 @@ def faers_count(search_q: str) -> int:
     url = f"{API_EVENT}?search={urllib.parse.quote(search_q)}&limit=1"
     d = fetch_json(url)
     time.sleep(0.18)
-    return int(d.get("meta", {}).get("results", {}).get("total", 0))
+    meta_res = d.get("meta", {}).get("results") if isinstance(d, dict) else None
+    if not isinstance(meta_res, dict) or not isinstance(meta_res.get("total"), int):
+        raise RuntimeError(f"Invalid OpenFDA count response (missing meta.results.total) for {url}: {str(d)[:200]}")
+    return int(meta_res["total"])
 
 
 def ae_expr(terms):
@@ -292,8 +304,15 @@ def audit_case_level(drug_name: str, drug_q: str, ae_name: str, max_pages: int =
         url = f"{API_EVENT}?search={urllib.parse.quote(q)}&limit=100&skip={skip}"
         d = fetch_json(url)
         time.sleep(0.18)
-        total_reported = int(d.get("meta", {}).get("results", {}).get("total", 0))
-        res = d.get("results", [])
+        meta_res = d.get("meta", {}).get("results") if isinstance(d, dict) else None
+        if not isinstance(meta_res, dict) or not isinstance(meta_res.get("total"), int):
+            raise RuntimeError(f"Invalid OpenFDA pagination response (missing meta.results.total) for {url}: {str(d)[:200]}")
+        total_reported = int(meta_res["total"])
+        res = d.get("results")
+        if total_reported == 0:
+            break
+        if not isinstance(res, list):
+            raise RuntimeError(f"Invalid OpenFDA pagination response (results not a list) for {url}: {str(d)[:200]}")
         if not res:
             break
         for rec in res:
@@ -313,6 +332,7 @@ def audit_case_level(drug_name: str, drug_q: str, ae_name: str, max_pages: int =
                 rec_dt = parse_yyyymmdd(rec.get("receiptdate"))
                 exact_drug_suspect = False
                 ind_texts = []
+                matched_ind_texts = []
                 for dr in rec.get("patient", {}).get("drug", []):
                     ind = (dr.get("drugindication") or "").lower()
                     if ind:
@@ -320,6 +340,8 @@ def audit_case_level(drug_name: str, drug_q: str, ae_name: str, max_pages: int =
                     gn = " ".join(dr.get("openfda", {}).get("generic_name", [])).lower()
                     mp = (dr.get("medicinalproduct") or "").lower()
                     if drug_name in gn or drug_name in mp:
+                        if ind:
+                            matched_ind_texts.append(ind)
                         if str(dr.get("drugcharacterization") or "") == "1":
                             exact_drug_suspect = True
                         if dur_days is None:
@@ -329,6 +351,8 @@ def audit_case_level(drug_name: str, drug_q: str, ae_name: str, max_pages: int =
                                 dur_days = (en - st).days
 
                 ind_blob = " | ".join(ind_texts)
+                matched_ind_blob = " | ".join(matched_ind_texts)
+                is_breast_entry = any(k in matched_ind_blob for k in ("breast cancer", "breast neoplasm", "metastatic breast", "invasive ductal", "hormone receptor")) or ("breast" in matched_ind_blob)
                 is_breast = any(k in ind_blob for k in ("breast cancer", "breast neoplasm", "metastatic breast", "invasive ductal", "hormone receptor"))
                 is_breast_broad = "breast" in ind_blob
                 is_prostate = "prostate" in ind_blob
@@ -341,6 +365,7 @@ def audit_case_level(drug_name: str, drug_q: str, ae_name: str, max_pages: int =
                     "days": dur_days,
                     "exact_suspect": exact_drug_suspect,
                     "country": country,
+                    "is_breast_entry": is_breast_entry,
                     "is_breast": is_breast,
                     "is_breast_broad": is_breast_broad,
                     "is_prostate": is_prostate,
@@ -361,6 +386,7 @@ def audit_case_level(drug_name: str, drug_q: str, ae_name: str, max_pages: int =
 
     fatal_recs = [v for v in seen.values() if v["death"]]
     fatal_countries = dict(Counter(v["country"] for v in fatal_recs).most_common())
+    fatal_breast_entry = sum(v["is_breast_entry"] for v in fatal_recs)
     fatal_breast_strict = sum(v["is_breast"] for v in fatal_recs)
     fatal_breast_broad = sum(v["is_breast_broad"] for v in fatal_recs)
     fatal_prostate = sum(v["is_prostate"] for v in fatal_recs)
@@ -379,6 +405,7 @@ def audit_case_level(drug_name: str, drug_q: str, ae_name: str, max_pages: int =
         "exact_drug_suspect_n": n_exact_susp,
         "fatal_n": n_death,
         "fatal_pct": round(100.0 * n_death / n_uniq, 1) if n_uniq else 0.0,
+        "fatal_breast_entry_n": fatal_breast_entry,
         "fatal_breast_strict_n": fatal_breast_strict,
         "fatal_breast_broad_n": fatal_breast_broad,
         "fatal_prostate_n": fatal_prostate,

@@ -69,7 +69,7 @@ CANDIDATES = [
      STX_PRE + "CCOCC(=O)" + CRBN_PIP + STX_SUF,
      "Series 2 (Allosteric Compact)", "STX-478 (26OH N4)", "CRBN (Lenalidomide C5)",
      "26OH", "ZWE", "A", "B", "N4",
-     "Lowest-MW CRBN design; N4 aminoethyl-ether-amide (N-alkylated); racemic glutarimide; BasN=0"),
+     "Lowest-MW allosteric CRBN design; N4 aminoethyl-ether-amide (N-alkylated); racemic glutarimide; BasN=0"),
     ("PIK3CA-PROTAC-4 (STX-VHL)",
      STX_PRE + "C(=O)COC" + VHL_AMIDE + STX_SUF,
      "Series 2 (Allosteric Compact)", "STX-478 (26OH N4)", "VHL (VH032)",

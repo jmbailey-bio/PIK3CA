@@ -148,7 +148,7 @@ forest_specs = [
     (f"Everolimus — Hyperglycemia ({bc_pct('everolimus','Hyperglycemia')})",             "everolimus",   "Hyperglycemia",        "#64748b"),
     (f"Palbociclib — Hyperglycemia ({bc_pct('palbociclib','Hyperglycemia')})",           "palbociclib",  "Hyperglycemia",        "#2563eb"),
     (f"Inavolisib — Pure DKA ({bc_pct('inavolisib','Pure_DKA')})",                       "inavolisib",   "Pure_DKA",             "#dc2626"),
-    (f"Capivasertib — Pure DKA ({bc_pct('capivasertib','Pure_DKA')}, 34% fatal)",        "capivasertib", "Pure_DKA",             "#b91c1c"),
+    (f"Capivasertib — Pure DKA ({bc_pct('capivasertib','Pure_DKA')}, 34% global fatal)", "capivasertib", "Pure_DKA",             "#b91c1c"),
     (f"Alpelisib — Pure DKA ({bc_pct('alpelisib','Pure_DKA')})",                         "alpelisib",    "Pure_DKA",             "#ea580c"),
     (f"Everolimus — Pure DKA ({bc_pct('everolimus','Pure_DKA',2)})",                     "everolimus",   "Pure_DKA",             "#64748b"),
     (f"Capivasertib — SCAR Only ({bc_pct('capivasertib','SCAR_Only')})",                 "capivasertib", "SCAR_Only",            "#7c3aed"),

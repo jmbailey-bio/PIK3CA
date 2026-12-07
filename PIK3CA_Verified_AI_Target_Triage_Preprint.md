@@ -3,7 +3,7 @@
 **Author:** Jacob M. Bailey¹\*  
 **Affiliation:** ¹Independent Researcher  
 **Correspondence:** [jacob.michael.bailey@gmail.com](mailto:jacob.michael.bailey@gmail.com) | **ORCID:** [0009-0000-6433-5772](https://orcid.org/0009-0000-6433-5772)  
-**Code & Data Repository:** [https://github.com/jmbailey-bio/PIK3CA](https://github.com/jmbailey-bio/PIK3CA)  
+**Code & Data Repository:** [https://github.com/jmbailey-bio/PIK3CA](https://github.com/jmbailey-bio/PIK3CA) | **Preprint DOI:** [10.5281/zenodo.24911693](https://doi.org/10.5281/zenodo.24911693)  
 **Manuscript Type:** Original Research / Translational Pharmacovigilance & Structure-Guided Degrader Preprint | **Date:** December 6, 2026  
 **Keywords:** *PIK3CA*, p110α, p85α (*PIK3R1*), HR+/HER2− breast cancer, inavolisib, alpelisib, capivasertib, RLY-2608 (zovegalisib), STX-478 (tersolisib), OpenFDA FAERS, SGLT2 inhibitors, diabetic ketoacidosis, SCAR, PROTAC, CellGemma
 

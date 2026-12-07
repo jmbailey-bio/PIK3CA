@@ -1,8 +1,10 @@
 # PIK3CA Verified AI Target-Triage
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24911693.svg)](https://doi.org/10.5281/zenodo.24911693) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Reproducible computational oncology, breast-cancer-stratified pharmacovigilance, and 3D cryo-EM/crystal structure-guided allosteric PROTAC audit for ***PIK3CA*** (`ENSG00000121879`, UniProt `P42336`, p110α) in HR+/HER2− breast cancer.
 
-**Author:** Jacob M. Bailey (`Independent Researcher`) — [ORCID 0009-0000-6433-5772](https://orcid.org/0009-0000-6433-5772)  
+**Author:** Jacob M. Bailey (`Independent Researcher`) — [ORCID 0009-0000-6433-5772](https://orcid.org/0009-0000-6433-5772) | **Preprint DOI:** [10.5281/zenodo.24911693](https://doi.org/10.5281/zenodo.24911693)  
 **Preprint:** [`PIK3CA_Verified_AI_Target_Triage_Preprint.pdf`](PIK3CA_Verified_AI_Target_Triage_Preprint.pdf) ([Markdown source](PIK3CA_Verified_AI_Target_Triage_Preprint.md))
 
 ---

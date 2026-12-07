@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+title: "Empirical Auditing of Foundation Perturbation Models, Breast-Cancer-Stratified SGLT2i Ketoacidosis Pharmacovigilance, and 2.20–3.31 Å Cryo-EM Structure-Guided Allosteric PROTAC Design for PIK3CA (p110α) in HR+/HER2− Breast Cancer"
+message: "If you use this preprint, code, or datasets, please cite it using the metadata below."
+type: software
+authors:
+  - given-names: Jacob M.
+    family-names: Bailey
+    email: jacob.michael.bailey@gmail.com
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0000-6433-5772"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24911693"
+    description: "Zenodo Preprint DOI"
+repository-code: "https://github.com/jmbailey-bio/PIK3CA"
+url: "https://github.com/jmbailey-bio/PIK3CA"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-06"
+keywords:
+  - PIK3CA
+  - p110alpha
+  - p85alpha
+  - PIK3R1
+  - breast cancer
+  - inavolisib
+  - alpelisib
+  - capivasertib
+  - RLY-2608
+  - zovegalisib
+  - STX-478
+  - tersolisib
+  - OpenFDA FAERS
+  - SGLT2 inhibitors
+  - diabetic ketoacidosis
+  - SCAR
+  - PROTAC
+  - CellGemma
